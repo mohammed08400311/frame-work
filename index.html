@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* VORTEX-UI Framework v1.0 
+   Full Professional Pure CSS Engine 
+   No JavaScript Required
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;900&display=swap');
+
+:root {
+    --vx-primary: #00ff88;
+    --vx-secondary: #60efff;
+    --vx-accent: #ff007a;
+    --vx-dark: #050505;
+    --vx-surface: #111111;
+    --vx-glass: rgba(255, 255, 255, 0.03);
+    --vx-border: rgba(255, 255, 255, 0.1);
+    --vx-grad: linear-gradient(135deg, var(--vx-primary), var(--vx-secondary));
+    --vx-transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* --- Reset & Base --- */
+* { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+body {
+    background-color: var(--vx-dark);
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* --- Global Animations --- */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideRight {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes growLine {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes rotateGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Typography System --- */
+.vx-h1 { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 900; line-height: 1.1; letter-spacing: -2px; }
+.vx-h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; }
+.vx-p { color: #aaa; font-size: 1.1rem; max-width: 600px; }
+
+.vx-text-reveal {
+    animation: slideUp 1s var(--vx-transition) forwards;
+}
+
+/* --- Layout Engine (Ultra Responsive) --- */
+.vx-container { width: 90%; max-width: 1400px; margin: 0 auto; position: relative; }
+.vx-flex { display: flex; gap: 20px; flex-wrap: wrap; }
+.vx-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px; 
+    padding: 40px 0;
+}
+
+/* --- Pure CSS Navbar (Animation Included) --- */
+.vx-nav {
+    position: fixed; top: 0; left: 0; width: 100%; height: 80px;
+    background: rgba(5, 5, 5, 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--vx-border);
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+}
+
+.vx-nav-links { display: flex; list-style: none; gap: 40px; }
+.vx-nav-link {
+    color: #fff; text-decoration: none; font-weight: 600;
+    position: relative; transition: var(--vx-transition);
+}
+
+.vx-nav-link::after {
+    content: ''; position: absolute; bottom: -5px; left: 0;
+    width: 0; height: 2px; background: var(--vx-grad);
+    transition: var(--vx-transition);
+}
+
+.vx-nav-link:hover::after { width: 100%; }
+.vx-nav-link:hover { color: var(--vx-primary); transform: translateY(-2px); }
+
+/* --- The Hyper-Card (Professional Hover) --- */
+.vx-card {
+    background: var(--vx-surface);
+    border: 1px solid var(--vx-border);
+    border-radius: 24px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: var(--vx-transition);
+    animation: slideUp 0.8s ease backwards;
+}
+
+.vx-card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 0;
+    background: var(--vx-grad); transition: var(--vx-transition);
+}
+
+.vx-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.vx-card:hover::before { height: 100%; }
+
+.vx-card img {
+    width: 100%; height: 200px; object-fit: cover; border-radius: 15px;
+    margin-bottom: 20px; transition: 1s ease;
+}
+
+.vx-card:hover img { transform: scale(1.1) rotate(2deg); }
+
+/* --- Pure CSS Carousel (The Masterpiece) --- */
+.vx-carousel-wrapper {
+    position: relative; width: 100%; height: 600px;
+    overflow: hidden; border-radius: 40px;
+}
+
+.vx-carousel-input { display: none; }
+
+.vx-slides {
+    display: flex; width: 400%; height: 100%;
+    transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.vx-slide {
+    width: 25%; height: 100%; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    background-size: cover; background-position: center;
+}
+
+.vx-slide-content {
+    text-align: center; z-index: 2; opacity: 0; transform: scale(0.8);
+    transition: 0.8s 0.5s var(--vx-transition);
+}
+
+/* Logic for Carousel Navigation */
+#slide-1:checked ~ .vx-slides { transform: translateX(0); }
+#slide-2:checked ~ .vx-slides { transform: translateX(-25%); }
+#slide-3:checked ~ .vx-slides { transform: translateX(-50%); }
+
+#slide-1:checked ~ .vx-slides .vx-slide-1 .vx-slide-content,
+#slide-2:checked ~ .vx-slides .vx-slide-2 .vx-slide-content,
+#slide-3:checked ~ .vx-slides .vx-slide-3 .vx-slide-content {
+    opacity: 1; transform: scale(1);
+}
+
+.vx-carousel-nav {
+    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 15px; z-index: 10;
+}
+
+.vx-nav-dot {
+    width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff;
+    cursor: pointer; transition: 0.3s;
+}
+
+#slide-1:checked ~ .vx-carousel-nav .dot-1,
+#slide-2:checked ~ .vx-carousel-nav .dot-2,
+#slide-3:checked ~ .vx-carousel-nav .dot-3 {
+    width: 40px; border-radius: 10px; background: var(--vx-primary); border-color: var(--vx-primary);
+}
+
+/* --- Premium Buttons --- */
+.vx-btn {
+    padding: 18px 40px;
+    border-radius: 100px;
+    border: none;
+    background: var(--vx-grad);
+    color: var(--vx-dark);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: var(--vx-transition);
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0, 255, 136, 0.2);
+}
+
+.vx-btn:hover {
+    transform: translateY(-5px) rotate(-2deg);
+    box-shadow: 0 20px 40px rgba(0, 255, 136, 0.4);
+}
+
+.vx-btn-outline {
+    background: transparent;
+    border: 2px solid var(--vx-primary);
+    color: var(--vx-primary);
+}
+
+.vx-btn-outline:hover {
+    background: var(--vx-primary);
+    color: var(--vx-dark);
+}
+
+/* --- 1. The Gravity Scroll Hero (تأثير الجاذبية العكسية) --- */
+.vx-hero-visual {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+    overflow: hidden;
+}
+
+.vx-blob {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: var(--vx-grad);
+    filter: blur(80px);
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    animation: morphing 10s infinite alternate, floating 5s infinite;
+    z-index: -1;
+    opacity: 0.4;
+}
+
+@keyframes morphing {
+    0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+    100% { border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%; }
+}
+
+/* --- 2. The Ultra-Glass Accordion (أكورديون زجاجي بدون JS) --- */
+.vx-accordion {
+    width: 100%;
+    max-width: 800px;
+    margin: 50px auto;
+}
+
+.vx-acc-item {
+    margin-bottom: 15px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--vx-border);
+    background: var(--vx-glass);
+    transition: var(--vx-transition);
+}
+
+.vx-acc-input { display: none; }
+
+.vx-acc-label {
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.2rem;
+    background: rgba(255,255,255,0.02);
+}
+
+.vx-acc-content {
+    max-height: 0;
+    padding: 0 25px;
+    color: var(--text-dim);
+    transition: all 0.5s cubic-bezier(0, 1, 0, 1);
+    opacity: 0;
+}
+
+.vx-acc-input:checked ~ .vx-acc-content {
+    max-height: 1000px;
+    padding: 20px 25px;
+    opacity: 1;
+    transition: all 0.8s cubic-bezier(1, 0, 1, 0);
+}
+
+.vx-acc-input:checked ~ .vx-acc-label {
+    background: var(--vx-grad);
+    color: var(--vx-dark);
+}
+
+/* --- 3. Kinetic Text Effect (نص يتحرك مع السكرول بصرياً) --- */
+.vx-kinetic-text {
+    font-size: 15vw;
+    font-weight: 900;
+    white-space: nowrap;
+    text-transform: uppercase;
+    line-height: 0.8;
+    opacity: 0.05;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    user-select: none;
+    pointer-events: none;
+}
+
+/* --- 4. The Magic Project Cards (تأثير الإضاءة عند التحويم) --- */
+.vx-project-stack {
+    display: flex;
+    gap: 10px;
+    height: 400px;
+}
+
+.vx-project-item {
+    flex: 1;
+    border-radius: 20px;
+    background-size: cover;
+    background-position: center;
+    transition: flex 0.7s cubic-bezier(0.075, 0.82, 0.165, 1);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    filter: brightness(0.6) grayscale(100%);
+}
+
+.vx-project-item:hover {
+    flex: 5;
+    filter: brightness(1) grayscale(0%);
+}
+
+.vx-project-info {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.5s 0.3s;
+}
+
+.vx-project-item:hover .vx-project-info {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* --- Section Dividers & Effects --- */
+.vx-glass-box {
+    background: var(--vx-glass);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--vx-border);
+    border-radius: 30px;
+    padding: 60px;
+}
+
+.vx-float { animation: float 5s ease-in-out infinite; }
+
+/* --- Responsive Table Engine --- */
+.vx-responsive-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 992px) {
+    .vx-nav-links { display: none; } /* هنا ممكن تضيف Hamburger Menu بالـ CSS برضه */
+    .vx-col-span-12 { grid-column: span 12; }
+}
+
+/* --- Scroll Indicator --- */
+.vx-scroll-bar {
+    position: fixed; top: 0; left: 0; height: 4px;
+    background: var(--vx-grad); z-index: 1001;
+    width: 0%; /* يحتاج JS بسيط أو تعتمد على هيدر متفاعل */
+}
+
+/* --- Advanced Hover Effects for Images --- */
+.vx-img-wrapper {
+    overflow: hidden; border-radius: 20px; position: relative;
+}
+
+.vx-img-wrapper::after {
+    content: 'View Project'; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.5); opacity: 0;
+    background: var(--vx-grad); color: #000; padding: 10px 20px;
+    font-weight: 900; border-radius: 10px; transition: var(--vx-transition);
+}
+
+.vx-img-wrapper:hover::after { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+
+/* --- THE NEURAL ENGINE | ULTIMATE CSS ADD-ON --- */
+
+/* 1. CSS Particles Background (جزيئات متحركة بـ CSS فقط) */
+.vx-particles-container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.vx-particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--vx-primary);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: particleFly 20s linear infinite;
+}
+
+/* صنع 10 جزيئات بمواقع مختلفة بـ CSS */
+.vx-particle:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+.vx-particle:nth-child(2) { left: 30%; top: 80%; animation-delay: -2s; }
+.vx-particle:nth-child(3) { left: 50%; top: 40%; animation-delay: -5s; }
+.vx-particle:nth-child(4) { left: 70%; top: 10%; animation-delay: -7s; }
+.vx-particle:nth-child(5) { left: 90%; top: 60%; animation-delay: -10s; }
+
+@keyframes particleFly {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-100vh) scale(2); opacity: 0; }
+}
+
+/* 2. The 3D Perspective Grid (أرضية ثلاثية الأبعاد متحركة) */
+.vx-perspective-grid {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%; height: 50%;
+    background-image: 
+        linear-gradient(var(--vx-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--vx-border) 1px, transparent 1px);
+    background-size: 50px 50px;
+    transform: perspective(500px) rotateX(60deg);
+    z-index: -1;
+    mask-image: linear-gradient(to top, rgba(0,0,0,1), transparent);
+    animation: gridScroll 2s linear infinite;
+}
+
+@keyframes gridScroll {
+    from { background-position: 0 0; }
+    to { background-position: 0 50px; }
+}
+
+/* 3. The Futuristic Cyber-Button (زر بتأثير المسح الضوئي) */
+.vx-cyber-btn {
+    --color: var(--vx-secondary);
+    font-family: 'Syncopate', sans-serif;
+    padding: 20px 50px;
+    background: transparent;
+    color: var(--color);
+    border: 1px solid var(--color);
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    transition: 0.5s;
+    font-weight: 700;
+}
+
+.vx-cyber-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, var(--color), transparent);
+    transition: 0.5s;
+}
+
+.vx-cyber-btn:hover::before { left: 100%; }
+
+.vx-cyber-btn:hover {
+    box-shadow: 0 0 30px var(--color);
+    background: var(--color);
+    color: #000;
+}
+
+/* 4. The Infinite Text Marquee (شريط نصوص سينمائي) */
+.vx-marquee {
+    width: 100%;
+    padding: 40px 0;
+    overflow: hidden;
+    background: var(--vx-surface);
+    border-top: 1px solid var(--vx-border);
+    border-bottom: 1px solid var(--vx-border);
+    margin: 100px 0;
+}
+
+.vx-marquee-content {
+    display: flex;
+    white-space: nowrap;
+    animation: marqueeMove 20s linear infinite;
+}
+
+.vx-marquee-text {
+    font-size: 4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-right: 50px;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--vx-border);
+}
+
+@keyframes marqueeMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* 5. The Glass-Morphism Form (نموذج اتصال فخم جداً) */
+.vx-form-container {
+    max-width: 600px;
+    margin: 100px auto;
+    padding: 50px;
+    background: var(--vx-glass);
+    border: 1px solid var(--vx-border);
+    border-radius: 40px;
+    backdrop-filter: blur(20px);
+    position: relative;
+}
+
+.vx-form-group {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.vx-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--vx-border);
+    padding: 10px 0;
+    color: #fff;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.vx-input:focus {
+    border-bottom-color: var(--vx-primary);
+}
+
+.vx-label {
+    position: absolute;
+    top: 10px; left: 0;
+    color: var(--vx-border);
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.vx-input:focus ~ .vx-label,
+.vx-input:valid ~ .vx-label {
+    top: -20px;
+    font-size: 0.8rem;
+    color: var(--vx-primary);
+}
+
+/* 6. Image Glitch Hover Effect (تأثير تشويش فني على الصور) */
+.vx-glitch-img {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+
+.vx-glitch-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: 0.3s;
+}
+
+.vx-glitch-img:hover img {
+    filter: hue-rotate(90deg) contrast(1.5);
+    animation: glitchAnim 0.2s infinite;
+}
+
+@keyframes glitchAnim {
+    0% { transform: translate(0); }
+    20% { transform: translate(-5px, 5px); }
+    40% { transform: translate(-5px, -5px); }
+    60% { transform: translate(5px, 5px); }
+    80% { transform: translate(5px, -5px); }
+    100% { transform: translate(0); }
+}
+
+/* --- THE GRAVITY & PARALLAX ENGINE --- */
+
+/* 1. السكرول الذكي - يجعل الأقسام تلتصق بقوة الجاذبية */
+.vx-scroll-container {
+    height: 100vh;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory; /* تفعيل الجاذبية الرأسية */
+    scroll-behavior: smooth;
+}
+
+.vx-snap-section {
+    height: 100vh;
+    width: 100%;
+    scroll-snap-align: start; /* القسم يلتصق في بداية الشاشة */
+    scroll-snap-stop: always;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+/* 2. تأثير البارالاكس (Parallax Layers) */
+.vx-parallax-bg {
+    position: absolute;
+    top: -20%; left: -10%;
+    width: 120%; height: 140%;
+    z-index: -1;
+    background-size: cover;
+    background-position: center;
+    /* السر في هذه الحركة هي الـ fixed في بعض المتصفحات أو التحريك اليدوي */
+    transform: translateZ(-500px) scale(2); 
+    filter: brightness(0.4);
+    transition: transform 0.8s var(--vx-transition);
+}
+
+/* 3. تأثير المحتوى الطافي (Floating Content) */
+.vx-parallax-content {
+    transform-style: preserve-3d;
+    transform: translateZ(100px); /* يخرج المحتوى للأمام */
+    text-align: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+/* 4. حركة الطبقات عند السكرول (Pure CSS Parallax Trick) */
+/* نستخدم خاصية attachment fixed لجعل الخلفية تتحرك ببطء شديد مقارنة بالنص */
+.vx-bg-fixed {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* 5. الستارة الضوئية (Lens Flare Effect) */
+.vx-lens-flare {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at 20% 20%, rgba(0, 255, 136, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* 6. تأثير ظهور النصوص (Staggered Reveal) */
+.vx-snap-section:hover .vx-parallax-content h2 {
+    animation: slideUp 1s forwards cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.vx-snap-section:hover .vx-parallax-content p {
+    animation: slideUp 1s 0.2s forwards cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+
+
+/* --- THE LIQUID CURSOR FOLLOWER (PURE CSS) --- */
+
+/* 1. الحاوية الأساسية للشبكة */
+.vx-cursor-engine {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    display: grid;
+    /* شبكة 20x20 تعطي دقة عالية للحركة */
+    grid-template-columns: repeat(20, 1fr);
+    grid-template-rows: repeat(20, 1fr);
+    z-index: 9998; /* تحت الماوس الحقيقي وفوق المحتوى */
+    pointer-events: none; /* عشان متوقفش السكرول */
+}
+
+/* 2. المربعات المتحسسة للماوس */
+.vx-grid-cell {
+    width: 100%; height: 100%;
+    pointer-events: auto; /* المربعات بس هي اللي تحس بالماوس */
+    /* background: rgba(255,0,0,0.1); /* شيل الكومنت ده لو عايز تشوف الشبكة وهي شغالة */
+}
+
+/* 3. العنصر السائل (The Liquid Glow) */
+.vx-liquid-follower {
+    position: fixed;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, var(--vx-primary) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s;
+    z-index: 9997;
+    mix-blend-mode: screen;
+}
+
+/* 4. المنطق السحري (The Magic Logic) */
+/* عند الوقوف على أي خلية، حرك الـ Follower لمكانها */
+/* ملاحظة: سنستخدم الـ General Sibling Selector أو الـ Absolute Positioning */
+
+.vx-grid-cell:nth-child(1):hover ~ .vx-liquid-follower { transform: translate(0vw, 0vh); opacity: 0.4; }
+.vx-grid-cell:nth-child(100):hover ~ .vx-liquid-follower { transform: translate(50vw, 25vh); opacity: 0.4; }
+.vx-grid-cell:nth-child(200):hover ~ .vx-liquid-follower { transform: translate(100vw, 50vh); opacity: 0.4; }
+.vx-grid-cell:nth-child(400):hover ~ .vx-liquid-follower { transform: translate(100vw, 100vh); opacity: 0.4; }
+
+/* عشان الكود ميبقاش طويل جداً، بنستخدم تريك الـ Rows */
+/* [توضيح]: في الإنتاج الفعلي، بنكتب Loop بـ SASS أو بنستخدم الـ Selector ده لتغطية المساحات */
+
+.vx-grid-cell:hover ~ .vx-liquid-follower {
+    opacity: 0.3;
+}
+
+/* 5. تأثير الـ Interactive Spotlight على النصوص */
+.vx-h1:hover {
+    color: #fff;
+    text-shadow: 0 0 20px var(--vx-primary);
+    transition: 0.3s;
+}
+
+
+
+/* --- THE HOLOGRAPHIC FOIL ENGINE (PURE CSS) --- */
+
+.vx-hologram-card {
+    position: relative;
+    width: 320px;
+    height: 450px;
+    background: var(--vx-surface);
+    border-radius: 25px;
+    overflow: hidden;
+    border: 1px solid var(--vx-border);
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: pointer;
+}
+
+/* الطبقة اللامعة المخفية */
+.vx-hologram-card::before {
+    content: '';
+    position: absolute;
+    top: -100%; left: -100%;
+    width: 300%; height: 300%;
+    
+    /* تدرج ألوان الهولوجرام */
+    background: linear-gradient(
+        135deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.1) 30%,
+        rgba(0, 255, 136, 0.2) 40%,
+        rgba(96, 239, 255, 0.2) 50%,
+        rgba(255, 0, 122, 0.2) 60%,
+        rgba(255, 255, 255, 0.1) 70%,
+        transparent 80%
+    );
+    
+    background-size: 200% 200%;
+    transform: rotate(-20deg);
+    z-index: 2;
+    transition: 0.1s; /* سرعة استجابة الانعكاس */
+    pointer-events: none;
+    mix-blend-mode: overlay; /* أهم خاصية لدمج اللمعة مع التصميم */
+}
+
+/* تأثير البريق المعدني الصغير (Sparkles) */
+.vx-hologram-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0;
+    z-index: 3;
+    transition: 0.5s;
+    mix-blend-mode: color-dodge;
+}
+
+/* التفاعل عند الـ Hover */
+.vx-hologram-card:hover {
+    transform: translateY(-15px) rotateX(10deg) rotateY(10deg);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 
+        -20px 20px 50px rgba(0,0,0,0.5),
+        0 0 20px rgba(0, 255, 136, 0.2);
+}
+
+/* تحريك اللمعة مع حركة الماوس (بناءً على مكان الكارت) */
+.vx-hologram-card:hover::before {
+    top: -50%;
+    left: -50%;
+    transition: 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.vx-hologram-card:hover::after {
+    opacity: 0.3;
+    background-position: 20px 20px;
+}
+
+/* محتوى الكارت */
+.vx-holo-content {
+    position: relative;
+    z-index: 4;
+    padding: 30px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: linear-gradient(to top, var(--vx-dark) 0%, transparent 60%);
+}
+
+.vx-holo-badge {
+    width: 50px;
+    height: 50px;
+    background: var(--vx-grad);
+    border-radius: 12px;
+    margin-bottom: auto;
+    box-shadow: 0 0 15px var(--vx-primary);
+}
+/* --- THE ADAPTIVE NEOMORPHIC ENGINE --- */
+
+:root {
+    /* قيم الظلال الذهبية للنيومورفيزم المحترف */
+    --nm-light: rgba(255, 255, 255, 0.05);
+    --nm-shadow: rgba(0, 0, 0, 0.7);
+    --nm-dist: 10px;
+    --nm-blur: 20px;
+}
+
+/* الحاوية الأساسية للنيومورفيزم */
+.vx-nm-box {
+    background: var(--vx-surface);
+    border-radius: 30px;
+    transition: var(--vx-transition);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    position: relative;
+}
+
+/* 1. مصدر الضوء من أعلى اليسار (الافتراضي) */
+.light-tl {
+    box-shadow: 
+        calc(var(--nm-dist) * -1) calc(var(--nm-dist) * -1) var(--nm-blur) var(--nm-light),
+        var(--nm-dist) var(--nm-dist) var(--nm-blur) var(--nm-shadow);
+}
+
+/* 2. مصدر الضوء من أعلى اليمين */
+.light-tr {
+    box-shadow: 
+        var(--nm-dist) calc(var(--nm-dist) * -1) var(--nm-blur) var(--nm-light),
+        calc(var(--nm-dist) * -1) var(--nm-dist) var(--nm-blur) var(--nm-shadow);
+}
+
+/* 3. التأثير الغائر (In-set / Pressed Effect) */
+.nm-pressed {
+    box-shadow: 
+        inset calc(var(--nm-dist) * -1) calc(var(--nm-dist) * -1) var(--nm-blur) var(--nm-shadow),
+        inset var(--nm-dist) var(--nm-dist) var(--nm-blur) var(--nm-light);
+}
+
+/* التأثير التفاعلي عند الـ Hover */
+.vx-nm-box:hover {
+    transform: scale(0.98);
+    box-shadow: 
+        inset calc(var(--nm-dist) * -1) calc(var(--nm-dist) * -1) var(--nm-blur) var(--nm-light),
+        inset var(--nm-dist) var(--nm-dist) var(--nm-blur) var(--nm-shadow);
+    color: var(--vx-primary);
+}
+
+/* الأيقونات النيومورفية */
+.vx-nm-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    background: var(--vx-surface);
+}
+
+
+/* SYNERGY-OS v1.0 | Logic-First Framework
+   Design by Context, Defined by Relationship
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;800&display=swap');
+
+:root {
+    --s-ratio: 1.618; /* النسبة الذهبية للقرارات */
+    --s-unit: clamp(1rem, 2vw, 2rem);
+    --s-gap: calc(var(--s-unit) / var(--s-ratio));
+    --s-primary: #fff;
+    --s-accent: #6366f1;
+    --s-surface: #0a0a0a;
+    --s-transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 1️⃣ التفكير بالسياق (Container Queries) */
+/* بدلاً من الشاشة، العنصر يراقب المساحة المتاحة له */
+.s-component {
+    container-type: inline-size;
+    width: 100%;
+}
+
+/* العنصر يغير شخصيته إذا وُضع في مكان ضيق (مثل الكارت أو السايدبار) */
+@container (max-width: 400px) {
+    .s-adaptive-flex { flex-direction: column; gap: var(--s-gap); }
+    .s-hide-on-cramped { display: none; }
+    .s-text-dynamic { font-size: 0.9rem; }
+}
+
+/* 2️⃣ المنطق والعلاقات (Relationship Selectors) */
+/* القاعدة: أي عنصر يتبع عنصراً آخر يحصل على مسافة تلقائية */
+.s-flow > * + * {
+    margin-top: var(--s-gap);
+}
+
+/* قاعدة "الارتباط": العنصر الأخير دائماً له شخصية مختلفة */
+.s-stack > *:last-child {
+    opacity: 0.8;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: var(--s-gap);
+}
+
+/* 3️⃣ CSS كمنطق (If/Else بدون كود) */
+/* إذا كان العنصر يحتوي على صورة، يتغير نظام الألوان تلقائياً */
+.s-card:has(img) {
+    background: rgba(255,255,255,0.03);
+}
+
+.s-card:not(:has(button)) {
+    cursor: help;
+}
+
+/* 4️⃣ تقليل الاختيارات (The "Right" Constraint) */
+/* الفريم‌ورك يفرض هرمية بصرية تلقائية */
+.s-auto-hierarchy h1 { font-size: calc(var(--s-unit) * 3); font-weight: 800; }
+.s-auto-hierarchy h2 { font-size: calc(var(--s-unit) * 2); font-weight: 600; opacity: 0.9; }
+.s-auto-hierarchy p { font-size: 1rem; opacity: 0.7; line-height: var(--s-ratio); }
+
+/* 5️⃣ التسامح مع الخطأ (Fault Tolerance) */
+/* إذا نسي المطور وضع كلاسات ريسبونسيف، الـ Grid سيتصرف بذكاء */
+.s-smart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--s-gap);
+}
+
+/* 6️⃣ احترام الزمن (Temporal Design) */
+.s-animate-in {
+    animation: synergyReveal var(--s-transition) forwards;
+}
+
+@keyframes synergyReveal {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 7️⃣ منع القبح (Visual Guardrails) */
+/* منع التصادم البصري وحماية القراءة */
+.s-readable {
+    max-width: 65ch; /* الطول المثالي للسطر برمجياً */
+    text-wrap: balance;
+}
+
+/* حماية الصور من التشويه مهما كان حجم الحاوية */
+img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: calc(var(--s-unit) / 2);
+}
+
+/* 8️⃣ الشخصية الهادئة (Smart UI) */
+.s-btn {
+    all: unset;
+    padding: calc(var(--s-gap) / 2) var(--s-unit);
+    background: var(--s-primary);
+    color: #000;
+    border-radius: 100px;
+    font-weight: 600;
+    transition: var(--s-transition);
+    cursor: pointer;
+    text-align: center;
+}
+
+.s-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    filter: brightness(0.9);
+}
+
+/* 9️⃣ الحدود الفنية (The "No" Power) */
+/* منع الإفراط في الحواف المستديرة أو الظلال الصارخة */
+.s-glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+}
+    </style>
+</head>
+<body>
+    
+
+
+
+
+
+
+
+
+
+
+    <nav class="vx-nav">
+        <div class="vx-h2" style="font-size: 1.5rem; color: var(--vx-primary);">VORTEX.</div>
+        <ul class="vx-nav-links">
+            <li><a href="#" class="vx-nav-link">Home</a></li>
+            <li><a href="#" class="vx-nav-link">Work</a></li>
+            <li><a href="#" class="vx-nav-link">Services</a></li>
+            <li><button class="vx-btn" style="padding: 10px 20px; font-size: 12px;">Contact</button></li>
+        </ul>
+    </nav>
+
+    <section class="vx-container" style="padding-top: 150px;">
+        <div class="vx-text-reveal">
+            <h1 class="vx-h1">Building Digital<br><span style="color: var(--vx-primary);">Future</span> Interfaces.</h1>
+            <p class="vx-p" style="margin: 30px 0;">أنا مطور واجهات أركز على الأداء العالي والجماليات البصرية الفائقة.</p>
+            <div class="vx-flex">
+                <button class="vx-btn">Start Project</button>
+                <button class="vx-btn vx-btn-outline">Watch Demo</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="vx-container" style="margin-top: 100px;">
+        <div class="vx-carousel-wrapper">
+            <input type="radio" name="slider" id="slide-1" class="vx-carousel-input" checked>
+            <input type="radio" name="slider" id="slide-2" class="vx-carousel-input">
+            <input type="radio" name="slider" id="slide-3" class="vx-carousel-input">
+
+            <div class="vx-slides">
+                <div class="vx-slide vx-slide-1" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://picsum.photos/1200/600?1');">
+                    <div class="vx-slide-content">
+                        <h2 class="vx-h1">UX Design</h2>
+                    </div>
+                </div>
+                <div class="vx-slide vx-slide-2" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://picsum.photos/1200/600?2');">
+                    <div class="vx-slide-content">
+                        <h2 class="vx-h1">Clean Code</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vx-carousel-nav">
+                <label for="slide-1" class="vx-nav-dot dot-1"></label>
+                <label for="slide-2" class="vx-nav-dot dot-2"></label>
+            </div>
+        </div>
+    </section>
+
+    <section class="vx-container">
+        <div class="vx-grid">
+            <div class="vx-card" style="animation-delay: 0.1s;">
+                <img src="https://picsum.photos/400/300?4" alt="">
+                <h3>E-Commerce Pro</h3>
+                <p>نظام متكامل للمتاجر الإلكترونية مع سرعة فائقة.</p>
+            </div>
+            <div class="vx-card" style="animation-delay: 0.3s;">
+                <img src="https://picsum.photos/400/300?5" alt="">
+                <h3>Dashboard UI</h3>
+                <p>لوحة تحكم ذكية تعتمد على تجربة مستخدم مبسطة.</p>
+            </div>
+            <div class="vx-card" style="animation-delay: 0.5s;">
+                <img src="https://picsum.photos/400/300?6" alt="">
+                <h3>Mobile Apps</h3>
+                <p>تصميم واجهات تطبيقات موبايل عصرية وجذابة.</p>
+            </div>
+        </div>
+    </section>
+
+
+<div class="vx-kinetic-text">INNOVATION</div>
+
+<section class="vx-hero-visual">
+    <div class="vx-blob"></div>
+    <div class="vx-container" style="text-align: center;">
+        <h1 class="vx-h1 vx-text-reveal">THE NEXT <br> <span class="vx-outline" style="-webkit-text-stroke: 1px var(--vx-primary); color: transparent;">DIMENSION</span></h1>
+        <p class="vx-p" style="margin: 20px auto;">تصميمات لا تخضع لقوانين الجاذبية التقليدية.</p>
+    </div>
+</section>
+
+<section class="vx-container" style="margin-bottom: 100px;">
+    <h2 class="vx-h2" style="margin-bottom: 40px;">Featured Work</h2>
+    <div class="vx-project-stack">
+        <div class="vx-project-item" style="background-image: url('https://picsum.photos/800/600?10');">
+            <div class="vx-project-info">
+                <h3>Cyber Brand</h3>
+                <p>Identity Design 2026</p>
+            </div>
+        </div>
+        <div class="vx-project-item" style="background-image: url('https://picsum.photos/800/600?11');">
+            <div class="vx-project-info">
+                <h3>Vortex App</h3>
+                <p>UI/UX Architecture</p>
+            </div>
+        </div>
+        <div class="vx-project-item" style="background-image: url('https://picsum.photos/800/600?12');">
+            <div class="vx-project-info">
+                <h3>Neural Web</h3>
+                <p>AI Integration</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="vx-container">
+    <div class="vx-accordion">
+        <div class="vx-acc-item">
+            <input type="radio" name="acc" id="acc1" class="vx-acc-input" checked>
+            <label for="acc1" class="vx-acc-label">لماذا VORTEX-UI؟ <span>+</span></label>
+            <div class="vx-acc-content">
+                <p>لأنها توفر أداءً بنسبة 100% بدون تحميل ملفات جافا سكريبت ثقيلة، مما يجعل موقعك صديقاً لمحركات البحث وسريعاً كالبرق.</p>
+            </div>
+        </div>
+        <div class="vx-acc-item">
+            <input type="radio" name="acc" id="acc2" class="vx-acc-input">
+            <label for="acc2" class="vx-acc-label">سهولة التخصيص <span>+</span></label>
+            <div class="vx-acc-content">
+                <p>يمكنك تغيير الهوية البصرية كاملة فقط عن طريق تعديل الـ CSS Variables في بداية الملف.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<section class="vx-hero-visual" style="min-height: 80vh;">
+    <div class="vx-particles-container">
+        <div class="vx-particle"></div>
+        <div class="vx-particle"></div>
+        <div class="vx-particle"></div>
+        <div class="vx-particle"></div>
+        <div class="vx-particle"></div>
+    </div>
+    <div class="vx-perspective-grid"></div>
+    
+    <div class="vx-container" style="text-align: center; z-index: 10;">
+        <h2 class="vx-h1 vx-text-reveal">CYBERNETIC<br><span style="color: var(--vx-secondary);">CORE</span></h2>
+        <button class="vx-cyber-btn" style="margin-top: 40px;">ACTIVATE ENGINE</button>
+    </div>
+</section>
+
+<div class="vx-marquee">
+    <div class="vx-marquee-content">
+        <span class="vx-marquee-text">UI Design</span>
+        <span class="vx-marquee-text">Web 3.0</span>
+        <span class="vx-marquee-text">Performance</span>
+        <span class="vx-marquee-text">Innovation</span>
+        <span class="vx-marquee-text">UI Design</span>
+        <span class="vx-marquee-text">Web 3.0</span>
+    </div>
+</div>
+
+<section class="vx-container">
+    <div class="vx-form-container">
+        <h2 class="vx-h2" style="margin-bottom: 40px; text-align: center;">Get in Touch</h2>
+        <form>
+            <div class="vx-form-group">
+                <input type="text" class="vx-input" required>
+                <label class="vx-label">Your Name</label>
+            </div>
+            <div class="vx-form-group">
+                <input type="email" class="vx-input" required>
+                <label class="vx-label">Email Address</label>
+            </div>
+            <button class="vx-btn" style="width: 100%;">SEND MESSAGE</button>
+        </form>
+    </div>
+</section>
+
+
+<div class="vx-scroll-container">
+
+    <section class="vx-snap-section">
+        <div class="vx-parallax-bg vx-bg-fixed" style="background-image: url('https://images.unsplash.com/photo-1614850523296-d8c1af93d400?q=80&w=2070');"></div>
+        <div class="vx-lens-flare"></div>
+        <div class="vx-parallax-content">
+            <h1 class="vx-h1 vx-text-reveal">MAGNETIC<br><span style="color: var(--vx-primary);">REALITY</span></h1>
+            <p class="vx-p">هذا القسم يلتصق بالشاشة تلقائياً عند السكرول.</p>
+        </div>
+    </section>
+
+    <section class="vx-snap-section" style="background: var(--vx-dark);">
+        <div class="vx-parallax-bg vx-bg-fixed" style="background-image: url('https://images.unsplash.com/photo-1633167606207-d840b5070fc2?q=80&w=2070');"></div>
+        <div class="vx-parallax-content">
+            <h2 class="vx-h2">DEEP VISION</h2>
+            <p class="vx-p">لاحظ كيف تتحرك الخلفية بسرعة أبطأ من النص، مما يخلق عمقاً بصرياً.</p>
+            <button class="vx-cyber-btn" style="margin-top: 30px;">EXPLORE MORE</button>
+        </div>
+    </section>
+
+    <section class="vx-snap-section">
+        <div class="vx-parallax-bg vx-bg-fixed" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1964');"></div>
+        <div class="vx-parallax-content">
+            <h2 class="vx-h2" style="color: var(--vx-secondary);">INFINITE DEPTH</h2>
+            <div class="vx-grid" style="margin-top: 50px;">
+                <div class="vx-card">
+                    <h3>UI Logic</h3>
+                </div>
+                <div class="vx-card">
+                    <h3>UX Motion</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<section class="vx-container" style="padding: 100px 0;">
+    <h2 class="vx-h2" style="margin-bottom: 50px; text-align: center;">PREMIUM ASSETS</h2>
+    
+    <div class="vx-grid">
+        <div class="vx-hologram-card">
+            <div class="vx-holo-content">
+                <div class="vx-holo-badge"></div>
+                <h3 class="vx-h2" style="font-size: 1.5rem;">VORTEX PASS</h3>
+                <p class="vx-p" style="font-size: 0.9rem;">إصدار محدود لمطوري النخبة.</p>
+                <div style="margin-top: 20px; font-weight: 900; color: var(--vx-primary);">#001</div>
+            </div>
+        </div>
+
+        <div class="vx-hologram-card">
+            <div class="vx-holo-content">
+                <div class="vx-holo-badge" style="filter: hue-rotate(180deg);"></div>
+                <h3 class="vx-h2" style="font-size: 1.5rem;">GENESIS CORE</h3>
+                <p class="vx-p" style="font-size: 0.9rem;">الوصول الكامل لمحرك الأنميشن.</p>
+                <div style="margin-top: 20px; font-weight: 900; color: var(--vx-secondary);">#042</div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="vx-container" style="padding: 100px 0;">
+    <h2 class="vx-h2" style="text-align: center; margin-bottom: 60px;">Architectural Depth</h2>
+    
+    <div class="vx-grid">
+        <div class="vx-nm-box light-tl">
+            <div class="vx-nm-icon light-tl">🚀</div>
+            <h3>Project Start</h3>
+            <p class="vx-p" style="text-align: center;">ضوء من أعلى اليسار يعطي بروزاً كلاسيكياً.</p>
+        </div>
+
+        <div class="vx-nm-box light-tr">
+            <div class="vx-nm-icon light-tr">⚡</div>
+            <h3>Fast Response</h3>
+            <p class="vx-p" style="text-align: center;">تغيير اتجاه الظل يغير إدراك العين للعمق.</p>
+        </div>
+
+        <div class="vx-nm-box nm-pressed">
+            <div class="vx-nm-icon nm-pressed">💎</div>
+            <h3>Premium Content</h3>
+            <p class="vx-p" style="text-align: center;">التأثير الغائر يوحي بأن العنصر جزء محفور في الخلفية.</p>
+        </div>
+    </div>
+</section>
+<body style="background: var(--s-surface); color: white; padding: 5vw;">
+
+    <header class="s-component s-animate-in">
+        <div class="s-auto-hierarchy s-readable">
+            <h1>التصميم بالسياق</h1>
+            <p>هذا النص يحترم "الطول المثالي للقراءة" تلقائياً بفضل قاعدة الـ 65ch.</p>
+        </div>
+    </header>
+
+    <main class="s-smart-grid s-flow" style="margin-top: 100px;">
+        
+        <div class="s-component">
+            <div class="s-card s-glass s-flow" style="padding: 30px;">
+                <img src="https://picsum.photos/400/200" alt="Contextual">
+                <div class="s-auto-hierarchy">
+                    <h2>عنصر ذكي</h2>
+                    <p>إذا وضعت هذا الكارت في عمود ضيق، سيفهم ويغير حجم خطه.</p>
+                    <button class="s-btn">اكتشف</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="s-component">
+            <div class="s-glass s-stack" style="padding: 30px; height: 100%;">
+                <h2>الترابط</h2>
+                <p>لاحظ كيف أن العنصر الأخير في هذا الـ Stack يتم فصله بصرياً بقاعدة الـ CSS الذكية.</p>
+                <div class="s-text-dynamic">هذا هو العنصر الأخير (المرتبط بالزمن).</div>
+            </div>
+        </div>
+
+    </main>
+
+    <section class="s-glass s-flow" style="margin-top: 50px; padding: 20px;">
+        <h3>HTML بسيط بدون كلاسات معقدة</h3>
+        <ul>
+            <li>العنصر الأول</li>
+            <li>العنصر الثاني (تلقائياً أخذ مسافة)</li>
+        </ul>
+    </section>
+</body>
+</html>
